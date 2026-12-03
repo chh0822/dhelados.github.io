@@ -643,7 +643,7 @@ function renderProduct(){
     if (g.tipo === 'sabores'){
       const list = SABORES[g.lista] || [];
       body = `<div class="flavors">${list.map(f => {
-        const gone = AGOTADOS.includes(f), idx = s.sel.indexOf(f), on = idx >= 0;
+        const gone = saborAgotado(g.lista, f), idx = s.sel.indexOf(f), on = idx >= 0;
         const dis = gone || (!on && s.sel.length >= s.max);
         return `<button type="button" class="fl ${on ? 'on' : ''} ${gone ? 'gone' : ''}" data-g="${gi}" data-f="${esc(f)}" ${on ? `data-n="${idx + 1}"` : ''} ${dis ? 'disabled' : ''} aria-pressed="${on}">${esc(f)}</button>`;
       }).join('')}</div>`;
@@ -821,8 +821,39 @@ $('#send').addEventListener('click', () => {
 let toastT;
 function toast(html){ const el = $('#toast'); el.innerHTML = html; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200); }
 
+/* ---------- Carta en vivo ----------
+   Precios, productos y agotados del día vienen del bot del local (la misma carta que usa para cobrar).
+   La página se muestra enseguida con productos.js y se actualiza cuando llega la carta en vivo;
+   si el servidor del local no responde, queda productos.js. */
+const CARTA_EN_VIVO = 'https://pedidos.dhelados.com/publico/carta';
+let agotadosVivo = null; // { lista: [sabores agotados] }
+function saborAgotado(lista, f){ return agotadosVivo ? (agotadosVivo[lista] || []).includes(f) : AGOTADOS.includes(f); }
+async function cargarCartaEnVivo(){
+  try {
+    const r = await fetch(CARTA_EN_VIVO, { cache: 'no-cache', signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined });
+    if (!r.ok) return;
+    const c = await r.json();
+    if (!Array.isArray(c.productos) || !c.productos.length || !c.sabores) return;
+    PRODUCTOS.splice(0, PRODUCTOS.length, ...c.productos);
+    if (Array.isArray(c.categorias) && c.categorias.length) CATEGORIAS.splice(0, CATEGORIAS.length, ...c.categorias);
+    Object.keys(SABORES).forEach(k => delete SABORES[k]);
+    Object.assign(SABORES, c.sabores);
+    agotadosVivo = c.agotados || {};
+    // Del carrito guardado se sacan los productos que ya no están o se agotaron
+    const antes = cart.length;
+    cart = cart.filter(l => PRODUCTOS.some(p => p.id === l.id && !p.agotado));
+    if (cart.length !== antes){ save(); toast('Sacamos del pedido algo que hoy se agotó'); }
+    refreshCart();
+    if (cur && $('#productSheet').classList.contains('open')){
+      const p = PRODUCTOS.find(x => x.id === cur.p.id);
+      if (p){ cur.p = p; keepScroll(renderProduct); }
+    }
+  } catch(e) { /* sin conexión con el local: queda productos.js */ }
+}
+
 setupCover();
 refreshCart();
+cargarCartaEnVivo();
 })();
 </script>
 </body>
