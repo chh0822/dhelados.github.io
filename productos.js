@@ -61,7 +61,7 @@ const TIENDA = {
   delivery: {
     activo: true,
     costo: 0,                          // 0 = no se suma al total
-    texto: 'El costo del delivery se confirma por WhatsApp según tu zona.'
+    texto: 'Si no marcás tu casa en el mapa, te confirmamos el costo del envío por WhatsApp.'
   },
 
   pagos: ['Efectivo', 'Transferencia bancaria', 'Pago con QR / Tarjeta']

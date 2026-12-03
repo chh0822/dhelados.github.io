@@ -246,6 +246,15 @@ textarea:focus,.field input:focus,.field select:focus{outline:none;border-color:
 .seg button{padding:10px;border-radius:12px;border:1.5px solid var(--greige);background:#fff;font-weight:600;font-size:.88rem}
 .seg button.on{border-color:var(--primary);background:var(--surface);color:var(--primary)}
 .hint{font-size:.8rem;color:var(--muted)}
+/* Ubicación en el mapa (envío) */
+.pin-btn{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border-radius:12px;border:1.5px dashed var(--lilac);background:var(--surface);color:var(--primary);font-weight:600;font-size:.9rem;text-align:left}
+.pin-btn svg{width:20px;height:20px;flex:none;fill:currentColor}
+.pin-btn.ok{border-style:solid;border-color:var(--primary);background:#fff}
+.pin-btn small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+#mapa{height:min(58vh,460px);margin:0 18px;border-radius:16px;overflow:hidden;background:var(--bone)}
+.mapa-ayuda{margin:4px 22px 10px;font-size:.86rem;color:var(--muted)}
+.mapa-precio{margin:10px 22px 0;font-weight:700;color:var(--primary);min-height:1.4em}
+.btn-sec{flex:1;border:1.5px solid var(--primary);border-radius:999px;padding:13px 16px;background:#fff;color:var(--primary);font-weight:700;font-size:.92rem}
 .ticket{margin:4px 22px 0;padding:14px 16px;border-radius:14px;background:var(--surface);display:grid;gap:4px;font-size:.9rem}
 .ticket div{display:flex;justify-content:space-between}
 .ticket .total{font:700 1.15rem var(--serif);color:var(--primary);border-top:1.5px dashed var(--lilac);padding-top:8px;margin-top:4px}
@@ -376,6 +385,10 @@ footer a:hover{color:var(--mustard)}
           <div class="field" id="addrField">
             <label for="cAddr">Dirección y referencia</label>
             <input id="cAddr" type="text" placeholder="Ej.: Barrio San Lorenzo, casa de portón negro" autocomplete="street-address">
+            <button type="button" class="pin-btn" id="pinBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              <span id="pinTxt">Marcá tu casa en el mapa<small>Así calculamos el costo del envío al instante</small></span>
+            </button>
             <span class="hint" id="deliveryHint"></span>
           </div>
           <div class="field">
@@ -394,6 +407,26 @@ footer a:hover{color:var(--mustard)}
         <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
         Enviar pedido por WhatsApp
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- Mapa para marcar la ubicación del envío -->
+<div class="backdrop" id="mapSheet">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+    <button class="x" type="button" data-close aria-label="Cerrar">&times;</button>
+    <div class="sheet-body" style="flex:1">
+      <div class="cart-head">
+        <h3 id="mapTitle">¿Dónde te lo llevamos?</h3>
+        <p>Tocá el mapa o arrastrá el pin hasta tu casa.</p>
+      </div>
+      <div id="mapa" role="application" aria-label="Mapa para marcar tu ubicación"></div>
+      <p class="mapa-precio" id="mapPrecio" aria-live="polite"></p>
+      <p class="mapa-ayuda">El envío se cobra por distancia desde el local.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn-sec" type="button" id="geoBtn">Usar mi ubicación</button>
+      <button class="btn center" type="button" id="pinOk" disabled>Confirmar</button>
     </div>
   </div>
 </div>
@@ -743,7 +776,7 @@ const totals = () => {
   const items = cart.reduce((s,l) => s + l.qty, 0);
   let sum = cart.reduce((s,l) => s + l.unit * l.qty, 0);
   const consult = cart.some(l => !l.unit);
-  const ship = mode === 'Delivery' && TIENDA.delivery?.costo > 0 ? TIENDA.delivery.costo : 0;
+  const ship = mode !== 'Delivery' ? 0 : ubic?.precio ? ubic.precio : TIENDA.delivery?.costo > 0 ? TIENDA.delivery.costo : 0;
   return { items, sub:sum, ship, total:sum + ship, consult };
 };
 const totalText = t => t.consult ? (t.total ? `${money(t.total)} + a confirmar` : 'A confirmar') : money(t.total);
@@ -778,7 +811,7 @@ function renderCart(){
   }).join('');
   $('#ticket').innerHTML = `
     <div><span>Subtotal</span><span>${money(t.sub) === 'A consultar' ? '—' : money(t.sub)}</span></div>
-    ${mode === 'Delivery' && TIENDA.delivery?.activo ? `<div><span>Delivery</span><span>${t.ship ? money(t.ship) : 'a confirmar'}</span></div>` : ''}
+    ${mode === 'Delivery' && TIENDA.delivery?.activo ? `<div><span>Delivery${ubic?.detalle ? ` <small>(${esc(ubic.detalle)})</small>` : ''}</span><span>${t.ship ? money(t.ship) : 'a confirmar'}</span></div>` : ''}
     <div class="total"><span>Total</span><span>${totalText(t)}</span></div>`;
 }
 $('#cartList').addEventListener('click', e => {
@@ -802,7 +835,7 @@ if (!TIENDA.delivery?.activo){ mode = 'Retiro en el local'; $('#modeSeg').closes
 $('#send').addEventListener('click', () => {
   if (!cart.length) return;
   const addr = $('#cAddr').value.trim(), name = $('#cName').value.trim();
-  if (mode === 'Delivery' && !addr){ $('#cAddr').focus(); toast('Escribí tu dirección para el delivery'); return; }
+  if (mode === 'Delivery' && !addr && !ubic){ $('#cAddr').focus(); toast('Escribí tu dirección o marcala en el mapa'); return; }
   const t = totals(), L = [];
   L.push(`Hola ${TIENDA.nombre}! Quiero hacer este pedido:`, '');
   cart.forEach(l => {
@@ -811,7 +844,13 @@ $('#send').addEventListener('click', () => {
     if (l.note) L.push(`   Aclaración: ${l.note}`);
   });
   L.push('', `*Total estimado:* ${totalText(t)}`, `*Entrega:* ${mode}`);
-  if (mode === 'Delivery') L.push(`*Dirección:* ${addr}`);
+  if (mode === 'Delivery'){
+    if (addr) L.push(`*Dirección:* ${addr}`);
+    if (ubic){
+      L.push(`*Ubicación:* https://maps.google.com/?q=${ubic.lat.toFixed(5)},${ubic.lng.toFixed(5)}`);
+      if (ubic.precio) L.push(`*Envío:* ${money(ubic.precio)} (${ubic.detalle})`);
+    }
+  }
   if (name) L.push(`*Nombre:* ${name}`);
   L.push(`*Pago:* ${$('#cPay').value}`);
   window.open(`https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent(L.join('\n'))}`, '_blank', 'noopener');
@@ -820,6 +859,80 @@ $('#send').addEventListener('click', () => {
 /* ---------- Toast ---------- */
 let toastT;
 function toast(html){ const el = $('#toast'); el.innerHTML = html; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200); }
+
+/* ---------- Ubicación del envío (mapa) ----------
+   El cliente marca su casa; el servidor del local calcula el precio con la misma tabla que usa el bot.
+   El mapa (Leaflet + OpenStreetMap) se descarga recién cuando alguien lo abre. */
+const ENVIO_URL = 'https://pedidos.dhelados.com/publico/envio';
+const LOCAL_POS = [-26.8682155, -58.3008004];
+let ubic = null;        // { lat, lng, precio, detalle } confirmada
+let mapa = null, pin = null, consulta = 0;
+function cargarLeaflet(){
+  if (window.L) return Promise.resolve();
+  return new Promise((ok, mal) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; css.crossOrigin = '';
+    const js = document.createElement('script');
+    js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; js.crossOrigin = '';
+    js.onload = ok; js.onerror = mal;
+    document.head.append(css, js);
+  });
+}
+async function cotizar(lat, lng){
+  const n = ++consulta;
+  $('#pinOk').disabled = true;
+  $('#mapPrecio').textContent = 'Calculando el envío…';
+  let r = null;
+  try {
+    const res = await fetch(`${ENVIO_URL}?lat=${lat}&lng=${lng}`, { signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined });
+    const j = await res.json().catch(() => ({}));
+    if (res.ok) r = j; else if (j.error) { if (n === consulta) $('#mapPrecio').textContent = j.error; return; }
+  } catch(e) {}
+  if (n !== consulta) return; // el cliente movió el pin mientras tanto
+  pin._cot = r;
+  $('#mapPrecio').textContent = r ? `Envío: ${money(r.precio)} · ${r.detalle}` : 'No pudimos calcular el envío ahora: te lo confirmamos por WhatsApp.';
+  $('#pinOk').disabled = false;
+}
+function moverPin(latlng){
+  if (pin) pin.setLatLng(latlng);
+  else { pin = L.marker(latlng, { draggable: true, keyboard: true, title: 'Tu casa' }).addTo(mapa); pin.on('dragend', () => moverPin(pin.getLatLng())); }
+  cotizar(latlng.lat, latlng.lng);
+}
+async function abrirMapa(){
+  openSheet('#mapSheet');
+  try { await cargarLeaflet(); } catch(e) { $('#mapPrecio').textContent = 'No se pudo cargar el mapa. Escribí tu dirección y te confirmamos el envío por WhatsApp.'; return; }
+  if (!mapa){
+    mapa = L.map('mapa', { zoomControl: true }).setView(ubic ? [ubic.lat, ubic.lng] : LOCAL_POS, ubic ? 17 : 14);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(mapa);
+    mapa.on('click', e => moverPin(e.latlng));
+    if (ubic) moverPin(L.latLng(ubic.lat, ubic.lng));
+  }
+  setTimeout(() => mapa.invalidateSize(), 250); // la hoja se anima al abrir
+}
+function pintarUbic(){
+  $('#pinBtn').classList.toggle('ok', !!ubic);
+  $('#pinTxt').innerHTML = ubic
+    ? `Ubicación marcada${ubic.precio ? ` · envío ${esc(money(ubic.precio))}` : ''}<small>${ubic.detalle ? esc(ubic.detalle) + ' · ' : ''}tocá para cambiarla</small>`
+    : 'Marcá tu casa en el mapa<small>Así calculamos el costo del envío al instante</small>';
+}
+$('#pinBtn').addEventListener('click', abrirMapa);
+$('#pinOk').addEventListener('click', () => {
+  if (!pin) return;
+  const { lat, lng } = pin.getLatLng(), c = pin._cot;
+  ubic = { lat, lng, precio: c?.precio ?? null, detalle: c?.detalle ?? null };
+  pintarUbic(); refreshCart(); closeSheet($('#mapSheet'));
+});
+$('#geoBtn').addEventListener('click', () => {
+  if (!navigator.geolocation) return toast('Tu navegador no permite compartir la ubicación');
+  $('#mapPrecio').textContent = 'Buscando tu ubicación…';
+  navigator.geolocation.getCurrentPosition(
+    p => { if (!mapa) return; const ll = L.latLng(p.coords.latitude, p.coords.longitude); mapa.setView(ll, 17); moverPin(ll); },
+    () => { $('#mapPrecio').textContent = 'No pudimos ver tu ubicación. Marcala tocando el mapa.'; },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+});
 
 /* ---------- Carta en vivo ----------
    Precios, productos y agotados del día vienen del bot del local (la misma carta que usa para cobrar).
