@@ -100,7 +100,11 @@ const CATEGORIAS = [
   { id: 'brownies',    nombre: 'Brownies',           tono: 'mus',   icono: 'brownie' },
   { id: 'alfajores',   nombre: 'Alfajores helados',  tono: 'pink',  icono: 'alfajor' },
   { id: 'palitos',     nombre: 'Palitos helados',    tono: 'rasp',  icono: 'paleta'  },
-  { id: 'tortas',      nombre: 'Tortas heladas',     tono: 'cob',   icono: 'torta'   }
+  { id: 'tortas',      nombre: 'Tortas heladas',     tono: 'cob',   icono: 'torta'   },
+  { id: 'copas',       nombre: 'Copas D',            tono: 'pink',  icono: 'copa'    },
+  { id: 'cafe',        nombre: 'Cafetería y jugos',  tono: 'mus',   icono: 'vaso'    },
+  { id: 'meriendas',   nombre: 'Waffles, mbeju y mixtos', tono: 'lilac', icono: 'extra' },
+  { id: 'combos',      nombre: 'Combos',             tono: 'steel', icono: 'vaso'    }
 ];
 
 /* Toppings de la carta. Se pueden sumar a cualquier producto que tenga  TOPPINGS  en sus opciones. */
@@ -119,7 +123,8 @@ const TOPPINGS = {
     { nombre: 'Chantilly',         precio: 2000 },
     { nombre: 'Rocklets',          precio: 2000 },
     { nombre: 'Mogul',             precio: 2000 },
-    { nombre: 'Leche condensada',  precio: 2000 }
+    { nombre: 'Leche condensada',  precio: 2000 },
+    { nombre: 'Coco',              precio: 2000 }
   ]
 };
 
@@ -318,5 +323,85 @@ const PRODUCTOS = [
       ]},
       { titulo: 'Sabor', tipo: 'sabores', lista: 'tortas', max: 1 }
     ]
-  }
+  },
+
+  /* ---------- COPAS D ---------- */
+  {
+    id: 'copa-d',
+    categoria: 'copas',
+    nombre: 'Copa D',
+    descripcion: 'Copa de helado de la casa. Elegí tu favorita.',
+    precio: 0,
+    foto: '',
+    destacado: false,
+    opciones: [
+      { titulo: 'Copa', tipo: 'unico', items: [
+        { nombre: 'Chocolate', precio: 22000 },
+        { nombre: 'Almendras', precio: 22000 },
+        { nombre: 'Oreo',      precio: 22000 },
+        { nombre: 'Frutilla',  precio: 25000 },
+        { nombre: 'Pistacho',  precio: 30000 }
+      ]}
+    ]
+  },
+
+  /* ---------- CAFETERÍA Y JUGOS ---------- */
+  { id: 'cafe-negro',       categoria: 'cafe', nombre: 'Café negro',       descripcion: 'Café recién hecho.', precio: 10000, foto: '' },
+  { id: 'cafe-con-leche',   categoria: 'cafe', nombre: 'Café con leche',   descripcion: 'Café con leche caliente.', precio: 12000, foto: '' },
+  { id: 'cappuccino',       categoria: 'cafe', nombre: 'Cappuccino',       descripcion: 'Café, leche y espuma.', precio: 15000, foto: '' },
+  { id: 'cappuccino-frio',  categoria: 'cafe', nombre: 'Cappuccino frío',  descripcion: 'Cappuccino bien helado.', precio: 15000, foto: '' },
+  { id: 'affogato',         categoria: 'cafe', nombre: 'Affogato',         descripcion: 'Helado bañado con café caliente.', precio: 10000, foto: '' },
+  {
+    id: 'frappe-caramelo',
+    categoria: 'cafe',
+    nombre: 'Frappé de caramelo',
+    descripcion: 'Café frappé con caramelo.',
+    precio: 0,
+    foto: '',
+    opciones: [
+      { titulo: 'Tamaño', tipo: 'unico', items: [
+        { nombre: '300 ml', precio: 15000 },
+        { nombre: '500 ml', precio: 18000 }
+      ]}
+    ]
+  },
+  { id: 'cocido-negro',     categoria: 'cafe', nombre: 'Cocido negro',     descripcion: 'Cocido quemado tradicional.', precio: 3000, foto: '' },
+  { id: 'cocido-con-leche', categoria: 'cafe', nombre: 'Cocido con leche', descripcion: 'Cocido quemado con leche.', precio: 5000, foto: '' },
+  {
+    id: 'jugo',
+    categoria: 'cafe',
+    nombre: 'Jugo',
+    descripcion: 'Jugo natural bien frío.',
+    precio: 0,
+    foto: '',
+    opciones: [
+      { titulo: 'Tamaño', tipo: 'unico', items: [
+        { nombre: '300 ml', precio: 6000 },
+        { nombre: '500 ml', precio: 8000 }
+      ]}
+    ]
+  },
+
+  /* ---------- WAFFLES, MBEJU Y MIXTOS ---------- */
+  {
+    id: 'waffle',
+    categoria: 'meriendas',
+    nombre: 'Waffle',
+    descripcion: 'Waffle recién hecho. ¡Armalo a tu gusto con los toppings!',
+    precio: 12000,
+    foto: '',
+    opciones: [ TOPPINGS ]
+  },
+  { id: 'mbeju',  categoria: 'meriendas', nombre: 'Mbeju', descripcion: 'Mbeju casero, calentito.', precio: 8000, foto: '' },
+  { id: 'mixto',  categoria: 'meriendas', nombre: 'Mixto', descripcion: 'Sándwich tostado de jamón y queso.', precio: 6000, foto: '' },
+
+  /* ---------- COMBOS ---------- */
+  { id: 'combo-cafe-negro-mixto',      categoria: 'combos', nombre: 'Café negro + mixto',       descripcion: 'Café negro y un mixto.', precio: 15000, foto: '' },
+  { id: 'combo-cafe-leche-mixto',      categoria: 'combos', nombre: 'Café con leche + mixto',   descripcion: 'Café con leche y un mixto.', precio: 17000, foto: '' },
+  { id: 'combo-cafe-negro-waffle',     categoria: 'combos', nombre: 'Café negro + waffle',      descripcion: 'Café negro y un waffle.', precio: 17000, foto: '' },
+  { id: 'combo-cafe-leche-waffle',     categoria: 'combos', nombre: 'Café con leche + waffle',  descripcion: 'Café con leche y un waffle.', precio: 19000, foto: '' },
+  { id: 'combo-cappuccino-mixto',      categoria: 'combos', nombre: 'Cappuccino + mixto',       descripcion: 'Cappuccino y un mixto.', precio: 20000, foto: '' },
+  { id: 'combo-cappuccino-waffle',     categoria: 'combos', nombre: 'Cappuccino + waffle',      descripcion: 'Cappuccino y un waffle.', precio: 22000, foto: '' },
+  { id: 'combo-cocido-mbeju',          categoria: 'combos', nombre: '2 cocidos negros + 2 mbeju', descripcion: 'Para compartir: dos cocidos y dos mbeju.', precio: 17000, foto: '' },
+  { id: 'combo-jugo-mixto',            categoria: 'combos', nombre: 'Jugo 300 ml + mixto',      descripcion: 'Jugo natural de 300 ml y un mixto.', precio: 12000, foto: '' }
 ];
