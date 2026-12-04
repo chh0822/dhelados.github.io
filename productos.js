@@ -326,29 +326,16 @@ const PRODUCTOS = [
   },
 
   /* ---------- COPAS D ---------- */
-  {
-    id: 'copa-d',
-    categoria: 'copas',
-    nombre: 'Copa D',
-    descripcion: 'Copa de helado de la casa. Elegí tu favorita.',
-    precio: 0,
-    foto: '',
-    destacado: false,
-    opciones: [
-      { titulo: 'Copa', tipo: 'unico', items: [
-        { nombre: 'Chocolate', precio: 22000 },
-        { nombre: 'Almendras', precio: 22000 },
-        { nombre: 'Oreo',      precio: 22000 },
-        { nombre: 'Frutilla',  precio: 25000 },
-        { nombre: 'Pistacho',  precio: 30000 }
-      ]}
-    ]
-  },
+  { id: 'copa-chocolate', categoria: 'copas', nombre: 'Copa D Chocolate', descripcion: 'Helado con salsa de chocolate, confites y barquillo.', precio: 22000, foto: './public/productos/copa-chocolate.jpg' },
+  { id: 'copa-almendras', categoria: 'copas', nombre: 'Copa D Almendras', descripcion: 'Helado con almendras, dulce de leche y barquillo.', precio: 22000, foto: './public/productos/copa-almendras.jpg' },
+  { id: 'copa-oreo', categoria: 'copas', nombre: 'Copa D Oreo', descripcion: 'Helado con galletas Oreo, dulce de leche y barquillo.', precio: 22000, foto: './public/productos/copa-oreo.jpg' },
+  { id: 'copa-frutilla', categoria: 'copas', nombre: 'Copa D Frutilla', descripcion: 'Helado con frutillas frescas, crema y salsa de frutilla.', precio: 25000, foto: './public/productos/copa-frutilla.jpg' },
+  { id: 'copa-pistacho', categoria: 'copas', nombre: 'Copa D Pistacho', descripcion: 'Helado de pistacho con salsa de chocolate y barquillo.', precio: 30000, foto: './public/productos/copa-pistacho.jpg' },
 
   /* ---------- CAFETERÍA Y JUGOS ---------- */
   { id: 'cafe-negro',       categoria: 'cafe', nombre: 'Café negro',       descripcion: 'Café recién hecho.', precio: 10000, foto: '' },
   { id: 'cafe-con-leche',   categoria: 'cafe', nombre: 'Café con leche',   descripcion: 'Café con leche caliente.', precio: 12000, foto: '' },
-  { id: 'cappuccino',       categoria: 'cafe', nombre: 'Cappuccino',       descripcion: 'Café, leche y espuma.', precio: 15000, foto: '' },
+  { id: 'cappuccino',       categoria: 'cafe', nombre: 'Cappuccino',       descripcion: 'Café, leche y espuma.', precio: 15000, foto: './public/productos/cappuccino.jpg' },
   { id: 'cappuccino-frio',  categoria: 'cafe', nombre: 'Cappuccino frío',  descripcion: 'Cappuccino bien helado.', precio: 15000, foto: '' },
   { id: 'affogato',         categoria: 'cafe', nombre: 'Affogato',         descripcion: 'Helado bañado con café caliente.', precio: 10000, foto: '' },
   {
@@ -373,7 +360,7 @@ const PRODUCTOS = [
     nombre: 'Jugo',
     descripcion: 'Jugo natural bien frío.',
     precio: 0,
-    foto: '',
+    foto: './public/productos/jugo.jpg',
     opciones: [
       { titulo: 'Tamaño', tipo: 'unico', items: [
         { nombre: '300 ml', precio: 6000 },
@@ -389,19 +376,19 @@ const PRODUCTOS = [
     nombre: 'Waffle',
     descripcion: 'Waffle recién hecho. ¡Armalo a tu gusto con los toppings!',
     precio: 12000,
-    foto: '',
+    foto: './public/productos/waffle.jpg',
     opciones: [ TOPPINGS ]
   },
-  { id: 'mbeju',  categoria: 'meriendas', nombre: 'Mbeju', descripcion: 'Mbeju casero, calentito.', precio: 8000, foto: '' },
-  { id: 'mixto',  categoria: 'meriendas', nombre: 'Mixto', descripcion: 'Sándwich tostado de jamón y queso.', precio: 6000, foto: '' },
+  { id: 'mbeju',  categoria: 'meriendas', nombre: 'Mbeju', descripcion: 'Mbeju casero, calentito.', precio: 8000, foto: './public/productos/mbeju.jpg' },
+  { id: 'mixto',  categoria: 'meriendas', nombre: 'Mixto', descripcion: 'Sándwich tostado de jamón y queso.', precio: 6000, foto: './public/productos/mixto.jpg' },
 
   /* ---------- COMBOS ---------- */
   { id: 'combo-cafe-negro-mixto',      categoria: 'combos', nombre: 'Café negro + mixto',       descripcion: 'Café negro y un mixto.', precio: 15000, foto: '' },
-  { id: 'combo-cafe-leche-mixto',      categoria: 'combos', nombre: 'Café con leche + mixto',   descripcion: 'Café con leche y un mixto.', precio: 17000, foto: '' },
+  { id: 'combo-cafe-leche-mixto',      categoria: 'combos', nombre: 'Café con leche + mixto',   descripcion: 'Café con leche y un mixto.', precio: 17000, foto: './public/productos/combo-cafe-leche-mixto.jpg' },
   { id: 'combo-cafe-negro-waffle',     categoria: 'combos', nombre: 'Café negro + waffle',      descripcion: 'Café negro y un waffle.', precio: 17000, foto: '' },
   { id: 'combo-cafe-leche-waffle',     categoria: 'combos', nombre: 'Café con leche + waffle',  descripcion: 'Café con leche y un waffle.', precio: 19000, foto: '' },
-  { id: 'combo-cappuccino-mixto',      categoria: 'combos', nombre: 'Cappuccino + mixto',       descripcion: 'Cappuccino y un mixto.', precio: 20000, foto: '' },
+  { id: 'combo-cappuccino-mixto',      categoria: 'combos', nombre: 'Cappuccino + mixto',       descripcion: 'Cappuccino y un mixto.', precio: 20000, foto: './public/productos/combo-cappuccino-mixto.jpg' },
   { id: 'combo-cappuccino-waffle',     categoria: 'combos', nombre: 'Cappuccino + waffle',      descripcion: 'Cappuccino y un waffle.', precio: 22000, foto: '' },
-  { id: 'combo-cocido-mbeju',          categoria: 'combos', nombre: '2 cocidos negros + 2 mbeju', descripcion: 'Para compartir: dos cocidos y dos mbeju.', precio: 17000, foto: '' },
-  { id: 'combo-jugo-mixto',            categoria: 'combos', nombre: 'Jugo 300 ml + mixto',      descripcion: 'Jugo natural de 300 ml y un mixto.', precio: 12000, foto: '' }
+  { id: 'combo-cocido-mbeju',          categoria: 'combos', nombre: '2 cocidos negros + 2 mbeju', descripcion: 'Para compartir: dos cocidos y dos mbeju.', precio: 17000, foto: './public/productos/combo-cocido-mbeju.jpg' },
+  { id: 'combo-jugo-mixto',            categoria: 'combos', nombre: 'Jugo 300 ml + mixto',      descripcion: 'Jugo natural de 300 ml y un mixto.', precio: 12000, foto: './public/productos/combo-jugo-mixto.jpg' }
 ];
