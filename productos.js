@@ -40,7 +40,7 @@
 const TIENDA = {
   nombre: 'D Helados',
   bajada: 'Heladería artesanal · Pilar, Paraguay',
-  whatsapp: '595975650919',          // sin + ni espacios
+  whatsapp: '595973396448',          // sin + ni espacios
   logo: './public/logo_hela.png',
   portada: './public/hero_helado.png',
   direccion: 'Calle 8 de Diciembre casi Avda. Irala, Pilar',
