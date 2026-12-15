@@ -113,6 +113,7 @@ const TOPPINGS = {
   items: [
     { nombre: 'Oreo',              precio: 2000 },
     { nombre: 'Nutella',           precio: 5000 },
+    { nombre: 'Pistacho',          precio: 8000 },
     { nombre: 'Licor',             precio: 3000 },
     { nombre: 'Chocolate caliente', precio: 3000 },
     { nombre: 'Almendras',         precio: 3000 },
