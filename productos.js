@@ -79,7 +79,8 @@ const SABORES = {
     'Oreo', 'Pavé', 'Piña', 'Portuguesa', 'Pie de Limón', 'Tramontana', 'Vainilla', 'Amarena', 'Americana', 'Americana c/Brownie'
   ],
   alfajores: ['Chocolate', 'Americana', 'Dulce de leche', '4 leches'],
-  tortas: ['Frutilla', 'Frutichoco', 'Oreo', 'Tramontana', 'Pavé', 'Chocolate', 'Dulce de leche', 'Chocobomba', 'Almendras'],
+  tortas: ['Frutilla', 'Frutichoco', 'Oreo', 'Tramontana', 'Pavé', 'Chocolate', 'Dulce de leche', 'Chocobomba', 'Almendras', 'Mburukuja'],
+  miniTortas: ['Frutilla', 'Oreo', 'Pavé', 'Chocolate', 'Dulce de leche', 'Almendras', 'Mburukuja'],
   palitosSin: ['Dulce de leche', 'Chocolate', 'Menta granizada', 'Limón al agua', 'Piña', 'Durazno', 'Granizado', 'Oreo', 'Frutilla', '4 leches'],
   palitosCon: ['Americana', 'Dulce de leche', '4 leches']
 };
@@ -104,6 +105,7 @@ const CATEGORIAS = [
   { id: 'copas',       nombre: 'Copas D',            tono: 'pink',  icono: 'copa'    },
   { id: 'cafe',        nombre: 'Cafetería y jugos',  tono: 'mus',   icono: 'vaso'    },
   { id: 'meriendas',   nombre: 'Waffles, mbeju y mixtos', tono: 'lilac', icono: 'extra' },
+  { id: 'bebidas',     nombre: 'Bebidas',            tono: 'steel', icono: 'vaso'    },
   { id: 'combos',      nombre: 'Combos',             tono: 'steel', icono: 'vaso'    }
 ];
 
@@ -150,7 +152,8 @@ const PRODUCTOS = [
         { nombre: '2 sabores', precio: 12000, sabores: 2 },
         { nombre: '3 sabores', precio: 16000, sabores: 3 }
       ]},
-      { titulo: 'Sabores', tipo: 'sabores', lista: 'helados' }
+      { titulo: 'Sabores', tipo: 'sabores', lista: 'helados' },
+      TOPPINGS
     ]
   },
   {
@@ -207,11 +210,12 @@ const PRODUCTOS = [
     opciones: [
       // "sabores" = cuántos sabores entran en cada tamaño (ajustalo si hace falta)
       { titulo: 'Tamaño', tipo: 'unico', items: [
-        { nombre: '¼ kg', precio: 22000, sabores: 2 },
-        { nombre: '½ kg', precio: 32000, sabores: 3 },
-        { nombre: '1 kg', precio: 52000, sabores: 4 }
+        { nombre: '¼ kg', precio: 22000, sabores: 3 },
+        { nombre: '½ kg', precio: 32000, sabores: 6 },
+        { nombre: '1 kg', precio: 52000, sabores: 8 }
       ]},
-      { titulo: 'Sabores', tipo: 'sabores', lista: 'helados' }
+      { titulo: 'Sabores', tipo: 'sabores', lista: 'helados' },
+      TOPPINGS
     ]
   },
 
@@ -312,18 +316,29 @@ const PRODUCTOS = [
     id: 'torta',
     categoria: 'tortas',
     nombre: 'Torta helada',
-    descripcion: 'Ideal para cumpleaños y celebraciones. También por porción.',
-    precio: 0,
+    descripcion: 'Ideal para cumpleaños y celebraciones.',
+    precio: 80000,
     foto: './public/productos/torta.jpg',
     destacado: true,
-    opciones: [
-      { titulo: 'Tamaño', tipo: 'unico', items: [
-        { nombre: 'Torta cuadrada', precio: 50000 },
-        { nombre: 'Torta redonda',  precio: 80000 },
-        { nombre: 'Por porción',    precio: 13000 }
-      ]},
-      { titulo: 'Sabor', tipo: 'sabores', lista: 'tortas', max: 1 }
-    ]
+    opciones: [{ titulo: 'Sabor', tipo: 'sabores', lista: 'tortas', max: 1 }]
+  },
+  {
+    id: 'mini-torta',
+    categoria: 'tortas',
+    nombre: 'Mini torta helada',
+    descripcion: 'La torta helada en tamaño chico.',
+    precio: 50000,
+    foto: './public/productos/torta.jpg',
+    opciones: [{ titulo: 'Sabor', tipo: 'sabores', lista: 'miniTortas', max: 1 }]
+  },
+  {
+    id: 'torta-porcion',
+    categoria: 'tortas',
+    nombre: 'Torta helada por porción',
+    descripcion: 'Una porción de torta helada.',
+    precio: 13000,
+    foto: './public/productos/torta.jpg',
+    opciones: [{ titulo: 'Sabor', tipo: 'sabores', lista: 'tortas', max: 1 }]
   },
 
   /* ---------- COPAS D ---------- */
@@ -382,6 +397,85 @@ const PRODUCTOS = [
   },
   { id: 'mbeju',  categoria: 'meriendas', nombre: 'Mbeju', descripcion: 'Mbeju casero, calentito.', precio: 8000, foto: './public/productos/mbeju.jpg' },
   { id: 'mixto',  categoria: 'meriendas', nombre: 'Mixto', descripcion: 'Sándwich tostado de jamón y queso.', precio: 6000, foto: './public/productos/mixto.jpg' },
+
+  /* ---------- BEBIDAS ----------
+     El nombre en el POS es el de acá + la opción elegida: "Coca Cola" + "1/2L" = "Coca Cola 1/2L". */
+  {
+    id: 'coca-cola', categoria: 'bebidas', nombre: 'Coca Cola',
+    descripcion: 'Bien fría, en vidrio, lata o descartable.', precio: 0,
+    opciones: [
+      { titulo: 'Tamaño', tipo: 'unico', items: [
+        { nombre: 'Vidrio 200ml',     precio: 4000 },
+        { nombre: '250ml',            precio: 4500 },
+        { nombre: '350ml',            precio: 5000 },
+        { nombre: '1/2L',             precio: 7000 },
+        { nombre: 'Lata',             precio: 10000 },
+        { nombre: '1L Retornable',    precio: 11000 },
+        { nombre: 'Descartable 1L',   precio: 11000 },
+        { nombre: 'Descartable 2L',   precio: 19000 },
+        { nombre: 'Descartable 3L',   precio: 24000 }
+      ]}
+    ]
+  },
+  {
+    id: 'sprite', categoria: 'bebidas', nombre: 'Sprite',
+    descripcion: 'Bien fría, en vidrio o descartable.', precio: 0,
+    opciones: [
+      { titulo: 'Tamaño', tipo: 'unico', items: [
+        { nombre: 'Vidrio 200ml',     precio: 4000 },
+        { nombre: '250ml',            precio: 4500 },
+        { nombre: '350ml',            precio: 5000 },
+        { nombre: '1/2L',             precio: 7000 },
+        { nombre: '1L Retornable',    precio: 11000 }
+      ]}
+    ]
+  },
+  {
+    id: 'fanta', categoria: 'bebidas', nombre: 'Fanta',
+    descripcion: 'Naranja o Guaraná, bien fría.', precio: 0,
+    opciones: [
+      { titulo: 'Tamaño y sabor', tipo: 'unico', items: [
+        { nombre: 'Vidrio 200ml Naranja',  precio: 4000 },
+        { nombre: 'Vidrio 200ml Guaraná',  precio: 4000 },
+        { nombre: '250ml Naranja',         precio: 4500 },
+        { nombre: '250ml Guaraná',         precio: 4500 },
+        { nombre: '350ml Naranja',         precio: 5000 },
+        { nombre: '1/2L Naranja',          precio: 7000 },
+        { nombre: '1/2L Guaraná',          precio: 7000 },
+        { nombre: '1L Naranja Retornable', precio: 11000 }
+      ]}
+    ]
+  },
+  {
+    id: 'agua-dasani', categoria: 'bebidas', nombre: 'Agua Dasani',
+    descripcion: 'Agua mineral sin gas.', precio: 0,
+    opciones: [
+      { titulo: 'Tamaño', tipo: 'unico', items: [
+        { nombre: '500ml', precio: 4000 },
+        { nombre: '990ml', precio: 6000 }
+      ]}
+    ]
+  },
+  { id: 'schweppes-tonica', categoria: 'bebidas', nombre: 'Schweppes Tonica 500ml', descripcion: 'Agua tónica bien fría.', precio: 8000 },
+  {
+    id: 'del-valle', categoria: 'bebidas', nombre: 'Del Valle',
+    descripcion: 'Jugo Del Valle en cajita, botella o cartón.', precio: 0,
+    opciones: [
+      { titulo: 'Tamaño y sabor', tipo: 'unico', items: [
+        { nombre: '200ml Durazno',          precio: 4500 },
+        { nombre: '200ml Naranja',          precio: 4500 },
+        { nombre: '200ml Manzana',          precio: 4500 },
+        { nombre: 'Botella 250ml Naranja',  precio: 5000 },
+        { nombre: 'Botella 250ml Tropical', precio: 5000 },
+        { nombre: '1L Durazno',             precio: 11000 },
+        { nombre: '1L Naranja',             precio: 11000 },
+        { nombre: '1L Manzana',             precio: 11000 },
+        { nombre: 'Botella 1,5L Naranja',   precio: 12000 },
+        { nombre: 'Botella 1,5L Tropical',  precio: 12000 },
+        { nombre: 'Cartón 1,5L',            precio: 16000 }
+      ]}
+    ]
+  },
 
   /* ---------- COMBOS ---------- */
   { id: 'combo-cafe-negro-mixto',      categoria: 'combos', nombre: 'Café negro + mixto',       descripcion: 'Café negro y un mixto.', precio: 15000, foto: '' },
