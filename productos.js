@@ -212,7 +212,13 @@ const PRODUCTOS = [
       { titulo: 'Tamaño', tipo: 'unico', items: [
         { nombre: '¼ kg', precio: 22000, sabores: 3 },
         { nombre: '½ kg', precio: 32000, sabores: 6 },
-        { nombre: '1 kg', precio: 52000, sabores: 8 }
+        { nombre: '1 kg', precio: 52000, sabores: 8 },
+        // Por monto (en el POS: "Por 10mil", "Por 15mil"...)
+        { nombre: 'Por 10mil', precio: 10000, sabores: 2 },
+        { nombre: 'Por 15mil', precio: 15000, sabores: 3 },
+        { nombre: 'Por 20mil', precio: 20000, sabores: 4 },
+        { nombre: 'Por 25mil', precio: 25000, sabores: 4 },
+        { nombre: 'Por 30mil', precio: 30000, sabores: 5 }
       ]},
       { titulo: 'Sabores', tipo: 'sabores', lista: 'helados' },
       TOPPINGS
