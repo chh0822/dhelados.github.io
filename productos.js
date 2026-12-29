@@ -78,7 +78,9 @@ const SABORES = {
     'Menta Clásica', 'Mburukuja', 'Unicornio', 'Americana c/Nutella', 'Banana Split', 'Bombón', 'Crema con Almendras', 'Cereza', 'Coco Split',
     'Oreo', 'Pavé', 'Piña', 'Portuguesa', 'Pie de Limón', 'Tramontana', 'Vainilla', 'Amarena', 'Americana', 'Americana c/Brownie'
   ],
-  alfajores: ['Chocolate', 'Americana', 'Dulce de leche', '4 leches'],
+  // Alfajores: una lista por tamaño, para marcar agotados los grandes y los pequeños por separado
+  alfajores: ['Chocolate', 'Americana', 'Dulce de leche', '4 leches'], // pequeños
+  alfajoresGrandes: ['Chocolate', 'Americana', 'Dulce de leche', '4 leches'],
   tortas: ['Frutilla', 'Frutichoco', 'Oreo', 'Tramontana', 'Pavé', 'Chocolate', 'Dulce de leche', 'Chocobomba', 'Almendras', 'Mburukuja'],
   miniTortas: ['Frutilla', 'Oreo', 'Pavé', 'Chocolate', 'Dulce de leche', 'Almendras', 'Mburukuja'],
   palitosSin: ['Dulce de leche', 'Chocolate', 'Menta granizada', 'Limón al agua', 'Piña', 'Durazno', 'Granizado', 'Oreo', 'Frutilla', '4 leches'],
@@ -290,8 +292,9 @@ const PRODUCTOS = [
     foto: './public/productos/alfajores.jpg',
     opciones: [
       { titulo: 'Tamaño', tipo: 'unico', items: [
-        { nombre: 'Pequeño', precio: 12000 },
-        { nombre: 'Grande',  precio: 15000 }
+        // "lista" = de qué lista salen los sabores de ese tamaño
+        { nombre: 'Pequeño', precio: 12000, lista: 'alfajores' },
+        { nombre: 'Grande',  precio: 15000, lista: 'alfajoresGrandes' }
       ]},
       { titulo: 'Sabor', tipo: 'sabores', lista: 'alfajores', max: 1 }
     ]

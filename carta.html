@@ -631,6 +631,13 @@ function flavorMax(p, pick){
   return max;
 }
 
+// Lista de sabores: la del tamaño elegido si tiene una propia (alfajor grande / pequeño)
+function flavorList(p, pick, g){
+  let lista = null;
+  (p.opciones || []).forEach((x, xi) => { if (x.tipo === 'unico') lista = x.items[pick[xi]?.[0]]?.lista || lista; });
+  return lista && SABORES[lista] ? lista : g.lista;
+}
+
 function openProduct(id){
   const p = PRODUCTOS.find(x => x.id === id); if (!p) return;
   const pick = {};
@@ -675,9 +682,9 @@ function renderProduct(){
 
     let body;
     if (g.tipo === 'sabores'){
-      const list = SABORES[g.lista] || [];
+      const lista = flavorList(p, cur.pick, g), list = SABORES[lista] || [];
       body = `<div class="flavors">${list.map(f => {
-        const gone = saborAgotado(g.lista, f), idx = s.sel.indexOf(f), on = idx >= 0;
+        const gone = saborAgotado(lista, f), idx = s.sel.indexOf(f), on = idx >= 0;
         const dis = gone || (!on && s.sel.length >= s.max);
         return `<button type="button" class="fl ${on ? 'on' : ''} ${gone ? 'gone' : ''}" data-g="${gi}" data-f="${esc(f)}" ${on ? `data-n="${idx + 1}"` : ''} ${dis ? 'disabled' : ''} aria-pressed="${on}">${esc(f)}</button>`;
       }).join('')}</div>`;
@@ -728,9 +735,9 @@ $('#pBody').addEventListener('change', e => {
     const gi = +inp.dataset.g, i = +inp.dataset.i, g = cur.p.opciones[gi];
     if (g.tipo === 'unico'){
       cur.pick[gi] = [i];
-      // Si el nuevo tamaño permite menos sabores, recortamos
+      // Si el nuevo tamaño permite menos sabores, recortamos; y sacamos los que en ese tamaño no hay
       cur.p.opciones.forEach((gg, gj) => {
-        if (gg.tipo === 'sabores'){ const m = groupState(gg, gj).max; cur.pick[gj] = cur.pick[gj].slice(0, m); }
+        if (gg.tipo === 'sabores'){ const m = groupState(gg, gj).max; const l = flavorList(cur.p, cur.pick, gg); cur.pick[gj] = cur.pick[gj].filter(f => (SABORES[l] || []).includes(f) && !saborAgotado(l, f)).slice(0, m); }
       });
     } else {
       cur.pick[gi] = inp.checked ? [...cur.pick[gi], i] : cur.pick[gi].filter(x => x !== i);
